@@ -1,0 +1,21 @@
+import React from 'react';
+import { StyleSheet, View, ViewStyle } from 'react-native';
+import { spacing } from '../theme/constants';
+
+type ScreenContainerProps = {
+  children: React.ReactNode;
+  style?: ViewStyle;
+};
+
+export function ScreenContainer({ children, style }: ScreenContainerProps) {
+  return <View style={[styles.container, style]}>{children}</View>;
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+  },
+});
