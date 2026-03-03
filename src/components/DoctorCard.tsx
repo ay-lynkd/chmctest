@@ -1,7 +1,14 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
+import { colors } from '../theme/constants';
 
 export type DoctorCardProps = {
   name: string;
@@ -26,39 +33,62 @@ export const DoctorCard = React.memo(function DoctorCard({
 }: DoctorCardProps) {
   return (
     <View style={styles.card}>
-      <View style={styles.avatar}>
+
+      {/* Left: inset image with rounded corners */}
+      <View style={styles.imageContainer}>
         {avatarUri ? (
-          <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
+          <Image
+            source={{ uri: avatarUri }}
+            style={styles.avatarImage}
+            resizeMode="cover"
+          />
         ) : (
-          <View style={styles.avatarPlaceholder} />
+          <View style={styles.avatarPlaceholder}>
+            <Ionicons name="person" size={36} color="#B0B8CC" />
+          </View>
         )}
       </View>
+
+      {/* Right: name, meta, stats, buttons */}
       <View style={styles.content}>
         <Text style={styles.name} numberOfLines={1}>{name}</Text>
-        <Text style={styles.meta} numberOfLines={1}>{specialty} | {hospital}</Text>
-        <View style={styles.ratingRow}>
-          <Ionicons name="star" size={14} color={colors.yellow} />
+        <Text style={styles.meta} numberOfLines={1}>
+          {specialty} | {hospital}
+        </Text>
+
+        {/* Stats: "4.8 ⭐  🕐 10:30am – 5:30pm" */}
+        <View style={styles.statsRow}>
           <Text style={styles.rating}>{rating}</Text>
-        </View>
-        <View style={styles.hoursRow}>
-          <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
+          <Ionicons name="star" size={18} color="#F5A623" />
+          <View style={styles.statsDivider} />
+          <Ionicons name="time-outline" size={18} color="#9CA3AF" />
           <Text style={styles.hours}>{hours}</Text>
         </View>
+
+        {/* Buttons */}
         <View style={styles.actions}>
-          <Pressable
-            style={styles.bookBtn}
+          <TouchableOpacity
+            style={styles.bookBtnWrapper}
             onPress={onBook}
-            hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+            activeOpacity={0.85}
           >
-            <Text style={styles.bookBtnText}>Book Now</Text>
-          </Pressable>
-          <Pressable
+            <LinearGradient
+              colors={['#7CB8FF', '#4D89FD']}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.bookBtn}
+            >
+              <Text style={styles.bookBtnText}>Book Now</Text>
+            </LinearGradient>
+          </TouchableOpacity>
+
+          <TouchableOpacity
             style={styles.viewBtn}
             onPress={onView}
-            hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+            activeOpacity={0.85}
           >
             <Text style={styles.viewBtnText}>View</Text>
-          </Pressable>
+          </TouchableOpacity>
         </View>
       </View>
     </View>
@@ -66,20 +96,28 @@ export const DoctorCard = React.memo(function DoctorCard({
 });
 
 const styles = StyleSheet.create({
+  // ── Card ──────────────────────────────────────────────────────────────────
   card: {
     flexDirection: 'row',
-    backgroundColor: colors.surfaceCard,
-    borderRadius: borderRadius.lg,
-    padding: spacing.md,
-    marginBottom: spacing.sm,
-    ...cardShadow,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    marginBottom: 14,
+    padding: 12,                    // image is inset, not flush to edge
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 4,
   },
-  avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+
+  // ── Image ─────────────────────────────────────────────────────────────────
+  imageContainer: {
+    width: 110,
+    height: 155,
+    borderRadius: 14,               // rounded on all 4 corners
     overflow: 'hidden',
-    marginRight: spacing.md,
+    backgroundColor: '#E8EDF5',
+    marginRight: 14,
   },
   avatarImage: {
     width: '100%',
@@ -88,68 +126,79 @@ const styles = StyleSheet.create({
   avatarPlaceholder: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#EDF0F7',
   },
+
+  // ── Content ───────────────────────────────────────────────────────────────
   content: {
     flex: 1,
-    minWidth: 0,
+    justifyContent: 'space-between',
+    paddingVertical: 2,
   },
   name: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '700',
-    color: colors.text,
-    marginBottom: 2,
+    color: '#1A1A2E',
+    letterSpacing: -0.3,
   },
   meta: {
-    fontSize: 12,
-    color: colors.textSecondary,
-    marginBottom: 4,
+    fontSize: 13,
+    color: '#8A8AA0',
+    fontWeight: '400',
   },
-  ratingRow: {
+
+  // ── Stats ─────────────────────────────────────────────────────────────────
+  statsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginBottom: 2,
   },
   rating: {
-    fontSize: 12,
+    fontSize: 15,
     fontWeight: '600',
-    color: colors.text,
+    color: '#1A1A2E',
+    marginRight: 4,
   },
-  hoursRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    marginBottom: spacing.sm,
+  statsDivider: {
+    width: 12,                      // gap between star and clock
   },
   hours: {
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 13,
+    color: '#6B7280',
+    marginLeft: 5,
+    flexShrink: 1,
   },
+
+  // ── Buttons ───────────────────────────────────────────────────────────────
   actions: {
     flexDirection: 'row',
-    gap: spacing.sm,
+    gap: 8,
+  },
+  bookBtnWrapper: {
+    flex: 1,
+    borderRadius: 50,
+    overflow: 'hidden',             // clips LinearGradient to pill shape
   },
   bookBtn: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: borderRadius.sm,
-    backgroundColor: colors.primary,
+    paddingVertical: 11,
+    alignItems: 'center',
   },
   bookBtnText: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 14,
+    fontWeight: '700',
     color: '#FFFFFF',
   },
   viewBtn: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: borderRadius.sm,
-    backgroundColor: colors.chartFill,
+    flex: 1,
+    paddingVertical: 11,
+    borderRadius: 50,
+    backgroundColor: '#DCE8FF',    // light periwinkle from Figma
+    alignItems: 'center',
   },
   viewBtnText: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
-    color: colors.primary,
+    color: '#4D89FD',
   },
 });

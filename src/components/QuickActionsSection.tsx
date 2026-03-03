@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, typography } from '../theme/constants';
 import { QuickActionButton } from './QuickActionButton';
 
@@ -22,22 +21,22 @@ const defaultActions: QuickActionItem[] = [
   {
     id: 'emergency',
     label: 'Emergency',
-    icon: <Ionicons name="alert-circle" size={24} color={colors.error} />,
+    icon: null,
   },
   {
     id: 'telemedicine',
     label: 'Telemedicine',
-    icon: <Ionicons name="medkit" size={24} color={colors.error} />,
+    icon: null,
   },
   {
     id: 'bed',
     label: 'Bed',
-    icon: <Ionicons name="bed" size={24} color={colors.orange} />,
+    icon: null,
   },
   {
     id: 'doctors',
     label: 'Doctors',
-    icon: <Ionicons name="people" size={24} color={colors.yellow} />,
+    icon: null,
   },
 ];
 
@@ -75,6 +74,7 @@ export function QuickActionsSection({
 
 const styles = StyleSheet.create({
   container: {
+    marginTop: spacing.lg,
     marginBottom: spacing.lg,
   },
   header: {
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.md,
-    paddingHorizontal: spacing.xs,
+    paddingHorizontal: 0,
   },
   title: {
     fontSize: 18,
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   },
   showAll: {
     fontSize: 14,
-    color: colors.primary,
+    color: colors.showAll,
     fontWeight: '500',
   },
   scrollContent: {

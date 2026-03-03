@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/constants';
+import { colors, borderRadius } from '../theme/constants';
 
 export type MessageBubbleProps = {
   text: string;
@@ -9,18 +9,23 @@ export type MessageBubbleProps = {
 
 export function MessageBubble({ text, isOutgoing }: MessageBubbleProps) {
   return (
-    <View style={[styles.bubble, isOutgoing ? styles.outgoing : styles.incoming]}>
-      <Text style={[styles.text, isOutgoing && styles.textOutgoing]}>{text}</Text>
+    <View
+      style={[
+        styles.bubble,
+        isOutgoing ? styles.outgoing : styles.incoming,
+      ]}
+    >
+      <Text style={styles.text}>{text}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   bubble: {
-    maxWidth: '80%',
+    maxWidth: '75%',
     paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: borderRadius.lg,
+    paddingHorizontal: 16,
+    borderRadius: 22,
     marginVertical: 2,
   },
   incoming: {
@@ -30,14 +35,10 @@ const styles = StyleSheet.create({
   outgoing: {
     alignSelf: 'flex-end',
     backgroundColor: colors.chatBubbleOutgoing,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   text: {
     fontSize: 15,
     color: colors.text,
-  },
-  textOutgoing: {
-    color: colors.text,
+    lineHeight: 20,
   },
 });

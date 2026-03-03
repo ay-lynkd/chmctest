@@ -48,7 +48,7 @@ export function BottomTabBar({
             accessibilityState={{ selected: isActive }}
           >
             <Ionicons
-              name={iconName as 'home' | 'home-outline' | 'bag' | 'bag-outline' | 'calendar' | 'calendar-outline' | 'chatbubbles' | 'chatbubbles-outline' | 'cart' | 'cart-outline'}
+              name={iconName as any}
               size={24}
               color={isActive ? colors.primary : colors.textMuted}
             />

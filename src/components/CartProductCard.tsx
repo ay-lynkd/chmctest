@@ -17,6 +17,7 @@ export type CartProductCardProps = {
 };
 
 export function CartProductCard({
+  id,
   name,
   price,
   originalPrice,
@@ -24,10 +25,14 @@ export function CartProductCard({
   reviewCount,
   quantity,
   onQuantityChange,
+  onRemove,
+  onSave,
 }: CartProductCardProps) {
   return (
     <View style={styles.card}>
-      <View style={styles.imagePlaceholder} />
+      <View style={styles.imagePlaceholder}>
+        <Ionicons name="medical-outline" size={24} color={colors.textSecondary} />
+      </View>
       <View style={styles.content}>
         <Text style={styles.name} numberOfLines={2}>{name}</Text>
         <View style={styles.priceRow}>
@@ -57,6 +62,29 @@ export function CartProductCard({
             <Text style={styles.qtyBtnText}>+</Text>
           </Pressable>
         </View>
+
+      {(onSave || onRemove) && (
+        <View style={styles.actionRow}>
+          {onSave && (
+            <Pressable
+              style={styles.actionBtn}
+              onPress={onSave}
+              hitSlop={8}
+            >
+              <Text style={styles.actionText}>Save for later</Text>
+            </Pressable>
+          )}
+          {onRemove && (
+            <Pressable
+              style={styles.actionBtn}
+              onPress={onRemove}
+              hitSlop={8}
+            >
+              <Text style={styles.actionText}>Remove</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
       </View>
     </View>
   );
@@ -129,5 +157,20 @@ const styles = StyleSheet.create({
     color: colors.text,
     minWidth: 24,
     textAlign: 'center',
+  },
+  actionRow: {
+    flexDirection: 'row',
+    marginTop: spacing.sm,
+    gap: spacing.sm,
+  },
+  actionBtn: {
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: borderRadius.sm,
+    backgroundColor: colors.surface,
+  },
+  actionText: {
+    fontSize: 12,
+    color: colors.textSecondary,
   },
 });

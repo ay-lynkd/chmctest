@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ViewStyle, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
 
@@ -9,11 +9,14 @@ export type ProductCardProps = {
   price: string;
   originalPrice?: string;
   discountPercent?: number;
+  imageUri?: string;
   inCart?: boolean;
   quantityInCart?: number;
   onPress?: () => void;
   onAddToCart?: () => void;
   onQuantityChange?: (delta: number) => void;
+  style?: ViewStyle;
+  showAddButton?: boolean;
 };
 
 export function ProductCard({
@@ -22,21 +25,34 @@ export function ProductCard({
   price,
   originalPrice,
   discountPercent,
+  imageUri,
   inCart = false,
   quantityInCart = 1,
   onPress,
   onAddToCart,
   onQuantityChange,
+  style,
+  showAddButton = true,
 }: ProductCardProps) {
   const imageAndName = (
     <>
-      <View style={styles.imagePlaceholder} />
+      <View style={styles.imageWrapper}>
+        {imageUri ? (
+          <Image
+            source={{ uri: imageUri }}
+            style={styles.image}
+            resizeMode="contain"
+          />
+        ) : (
+          <View style={styles.imagePlaceholder} />
+        )}
+      </View>
       <Text style={styles.name} numberOfLines={2}>{name}</Text>
     </>
   );
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, style]}>
       {discountPercent != null && discountPercent > 0 && (
         <View style={styles.discountBadge}>
           <Text style={styles.discountText}>{discountPercent}%</Text>
@@ -74,7 +90,7 @@ export function ProductCard({
             <Text style={styles.qtyBtnText}>+</Text>
           </Pressable>
         </View>
-      ) : (
+      ) : showAddButton ? (
         <Pressable
           style={styles.addBtn}
           onPress={onAddToCart}
@@ -82,21 +98,17 @@ export function ProductCard({
         >
           <Ionicons name="cart-outline" size={20} color={colors.primary} />
         </Pressable>
-      )}
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    flex: 1,
-    minWidth: 0,
-    maxWidth: '50%',
     backgroundColor: colors.surfaceCard,
     borderRadius: borderRadius.lg,
     padding: spacing.sm,
-    marginBottom: spacing.md,
-    marginHorizontal: 2,
+    marginBottom: 0, // gap handles spacing now
     ...cardShadow,
   },
   discountBadge: {
@@ -116,10 +128,23 @@ const styles = StyleSheet.create({
   },
   imagePlaceholder: {
     width: '100%',
-    aspectRatio: 1,
+    height: '100%',
     backgroundColor: colors.surface,
     borderRadius: borderRadius.md,
+  },
+  imageWrapper: {
+    width: '100%',
+    aspectRatio: 1,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.surface,
     marginBottom: spacing.sm,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  image: {
+    width: '80%',
+    height: '80%',
   },
   name: {
     fontSize: 13,

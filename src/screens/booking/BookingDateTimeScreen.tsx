@@ -30,6 +30,16 @@ export function BookingDateTimeScreen() {
   const onBack = () => navigation.goBack();
 
   const onProceedPay = useCallback(() => {
+    const parent = navigation.getParent();
+    const state = parent?.getState() as any;
+    const hasCartTab = state?.routeNames?.includes?.('Cart');
+
+    if (hasCartTab) {
+      parent?.navigate('Cart', { screen: 'Payment' });
+      return;
+    }
+
+    // Fallback: if we can't find a Cart tab yet, keep existing behaviour
     navigation.goBack();
   }, [navigation]);
 

@@ -1,13 +1,7 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
+import { colors, spacing, borderRadius, cardShadow } from '../theme/constants';
 
 export type AppointmentType = 'video' | 'voice' | 'chat';
 
@@ -22,26 +16,11 @@ export type AppointmentCardProps = {
 
 const typeConfig: Record<
   AppointmentType,
-  { icon: 'videocam' | 'call' | 'chatbubble'; label: string; actionIcon: 'videocam' | 'call' | 'chatbubble'; actionColor: string }
+  { icon: 'videocam' | 'call' | 'chatbubble-ellipses'; label: string; actionColor: string }
 > = {
-  video: {
-    icon: 'videocam',
-    label: 'Video Call',
-    actionIcon: 'videocam',
-    actionColor: colors.primary,
-  },
-  voice: {
-    icon: 'call',
-    label: 'Voice Call',
-    actionIcon: 'call',
-    actionColor: colors.success,
-  },
-  chat: {
-    icon: 'chatbubble',
-    label: 'Chat',
-    actionIcon: 'chatbubble',
-    actionColor: colors.orange,
-  },
+  video: { icon: 'videocam',            label: 'Video Call',  actionColor: colors.primary },
+  voice: { icon: 'call',                label: 'Voice Call',  actionColor: colors.success },
+  chat:  { icon: 'chatbubble-ellipses', label: 'Chat',        actionColor: colors.orange  },
 };
 
 export function AppointmentCard({
@@ -55,7 +34,7 @@ export function AppointmentCard({
   const config = typeConfig[type];
 
   return (
-    <View style={styles.container}>
+    <View style={styles.card}>
       <View style={styles.avatar}>
         {avatarUri ? (
           <Image source={{ uri: avatarUri }} style={styles.avatarImage} />
@@ -67,41 +46,29 @@ export function AppointmentCard({
           </View>
         )}
       </View>
+
       <View style={styles.content}>
-        <Text style={styles.name} numberOfLines={1}>
-          {patientName}
-        </Text>
-        <Text style={styles.condition} numberOfLines={1}>
-          {condition}
-        </Text>
+        <Text style={styles.name} numberOfLines={1}>{patientName}</Text>
+        <Text style={styles.condition} numberOfLines={1}>{condition}</Text>
         <View style={styles.meta}>
-          <Ionicons
-            name={config?.icon ?? 'calendar'}
-            size={14}
-            color={colors.textSecondary}
-          />
-          <Text style={styles.metaText}>
-            {config?.label ?? type} | {dateTime}
-          </Text>
+          <Ionicons name={config.icon} size={13} color={colors.textSecondary} />
+          <Text style={styles.metaText}> {config.label} | {dateTime}</Text>
         </View>
       </View>
+
       <TouchableOpacity
-        style={[styles.actionButton, { backgroundColor: config?.actionColor }]}
+        style={[styles.actionBtn, { backgroundColor: config.actionColor }]}
         onPress={onActionPress}
-        activeOpacity={0.7}
+        activeOpacity={0.8}
       >
-        <Ionicons
-          name={config?.actionIcon ?? 'chatbubble'}
-          size={22}
-          color="#FFFFFF"
-        />
+        <Ionicons name={config.icon} size={20} color="#FFFFFF" />
       </TouchableOpacity>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surfaceCard,
@@ -111,9 +78,9 @@ const styles = StyleSheet.create({
     ...cardShadow,
   },
   avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     overflow: 'hidden',
     marginRight: spacing.md,
   },
@@ -129,7 +96,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   avatarLetter: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600',
     color: colors.textSecondary,
   },
@@ -138,25 +105,25 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    ...typography.subtitle,
+    fontSize: 15,
+    fontWeight: '700',
     color: colors.text,
     marginBottom: 2,
   },
   condition: {
-    ...typography.caption,
+    fontSize: 12,
     color: colors.textSecondary,
     marginBottom: 4,
   },
   meta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
   },
   metaText: {
-    ...typography.small,
+    fontSize: 12,
     color: colors.textSecondary,
   },
-  actionButton: {
+  actionBtn: {
     width: 44,
     height: 44,
     borderRadius: 22,

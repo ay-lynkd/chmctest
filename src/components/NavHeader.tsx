@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, typography } from '../theme/constants';
+import { colors, spacing } from '../theme/constants';
 
 export type NavHeaderProps = {
   title: string;
@@ -20,9 +20,12 @@ export function NavHeader({ title, onBack }: NavHeaderProps) {
       >
         <Ionicons name="chevron-back" size={24} color={colors.text} />
       </Pressable>
+
       <Text style={styles.title} numberOfLines={1}>
         {title}
       </Text>
+
+      {/* Spacer to keep title centered */}
       <View style={styles.placeholder} />
     </View>
   );
@@ -35,9 +38,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.sm,
-    backgroundColor: colors.surfaceCard,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    backgroundColor: colors.background, // match screen bg — no white flash
+    // removed borderBottomWidth and borderBottomColor entirely
   },
   backBtn: {
     padding: spacing.xs,

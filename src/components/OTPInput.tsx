@@ -2,26 +2,30 @@ import React, { useRef, useCallback } from 'react';
 import { View, TextInput, StyleSheet } from 'react-native';
 import { colors, spacing, borderRadius, typography } from '../theme/constants';
 
-const OTP_LENGTH = 4;
+const DEFAULT_OTP_LENGTH = 4;
 
 export type OTPInputProps = {
   value: string;
   onChange: (value: string) => void;
+  length?: number;
+  onComplete?: (value: string) => void;
 };
 
-export function OTPInput({ value, onChange }: OTPInputProps) {
+export function OTPInput({ value, onChange, length = DEFAULT_OTP_LENGTH, onComplete }: OTPInputProps) {
   const refs = useRef<(TextInput | null)[]>([]);
-  const digits = value.padEnd(OTP_LENGTH, ' ').split('').slice(0, OTP_LENGTH);
+  const digits = value.padEnd(length, ' ').split('').slice(0, length);
 
   const handleChange = useCallback(
     (digit: string, index: number) => {
       const onlyDigit = digit.replace(/\D/g, '').slice(-1);
       const next = value.split('');
       next[index] = onlyDigit;
-      const newValue = next.join('').slice(0, OTP_LENGTH);
+      const newValue = next.join('').slice(0, length);
       onChange(newValue);
-      if (onlyDigit && index < OTP_LENGTH - 1) {
+      if (onlyDigit && index < length - 1) {
         refs.current[index + 1]?.focus();
+      } else if (onlyDigit && index === length - 1 && onComplete) {
+        onComplete(newValue);
       }
     },
     [value, onChange],
@@ -33,7 +37,7 @@ export function OTPInput({ value, onChange }: OTPInputProps) {
         refs.current[index - 1]?.focus();
         const next = value.split('');
         next[index - 1] = '';
-        onChange(next.join('').slice(0, OTP_LENGTH));
+        onChange(next.join('').slice(0, length));
       }
     },
     [value, digits, onChange],
@@ -41,7 +45,7 @@ export function OTPInput({ value, onChange }: OTPInputProps) {
 
   return (
     <View style={styles.container}>
-      {Array.from({ length: OTP_LENGTH }).map((_, i) => (
+      {Array.from({ length }).map((_, i) => (
         <TextInput
           key={i}
           ref={(r) => { refs.current[i] = r; }}

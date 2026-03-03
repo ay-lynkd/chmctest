@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, typography } from '../theme/constants';
+import { colors, spacing, borderRadius } from '../theme/constants';
 
 export type HealthRecordItemProps = {
   filename: string;
@@ -17,18 +17,17 @@ export function HealthRecordItem({
   onPress,
 }: HealthRecordItemProps) {
   const iconName = type === 'pdf' ? 'document-text' : 'image';
+
   const content = (
-    <View style={styles.container}>
+    <View style={styles.card}>
       <View style={styles.iconWrap}>
         <Ionicons
           name={iconName as 'document-text' | 'image'}
-          size={24}
-          color={colors.primary}
+          size={28}
+          color="#FFFFFF"
         />
       </View>
-      <Text style={styles.filename} numberOfLines={1}>
-        {filename}
-      </Text>
+      <Text style={styles.filename} numberOfLines={1}>{filename}</Text>
       <Text style={styles.date}>{date}</Text>
     </View>
   );
@@ -44,32 +43,39 @@ export function HealthRecordItem({
       </Pressable>
     );
   }
-
   return <View style={styles.wrapper}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
   wrapper: {
-    minWidth: 100,
+    width: 90,
     marginRight: spacing.sm,
   },
-  container: {
+  card: {
     backgroundColor: colors.surface,
     borderRadius: borderRadius.md,
     padding: spacing.sm,
-    paddingVertical: spacing.md,
+    alignItems: 'center',
   },
   iconWrap: {
-    marginBottom: 4,
+    width: 52,
+    height: 52,
+    borderRadius: 12,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 6,
   },
   filename: {
-    fontSize: 13,
-    fontWeight: '500',
+    fontSize: 12,
+    fontWeight: '600',
     color: colors.text,
     marginBottom: 2,
+    textAlign: 'center',
   },
   date: {
-    fontSize: 11,
+    fontSize: 10,
     color: colors.textSecondary,
+    textAlign: 'center',
   },
 });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
+import { colors, spacing, borderRadius, cardShadow } from '../theme/constants';
 
 export type DetailCardProps = {
   title: string;
@@ -11,7 +11,8 @@ export function DetailCard({ title, children }: DetailCardProps) {
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{title}</Text>
-      {children}
+      <View style={styles.divider} />
+      <View style={styles.body}>{children}</View>
     </View>
   );
 }
@@ -19,7 +20,7 @@ export function DetailCard({ title, children }: DetailCardProps) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surfaceCard,
-    borderRadius: borderRadius.lg,
+    borderRadius: borderRadius.xl,
     padding: spacing.md,
     marginBottom: spacing.md,
     ...cardShadow,
@@ -30,4 +31,10 @@ const styles = StyleSheet.create({
     color: colors.text,
     marginBottom: spacing.sm,
   },
+  divider: {
+    height: 1,
+    backgroundColor: '#F0F2F8',
+    marginBottom: spacing.sm,
+  },
+  body: {},
 });

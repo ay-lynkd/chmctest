@@ -9,8 +9,8 @@ export const colors = {
   /** Selected "Today" button, up trend */
   accent: '#4CAF50',
   accentDark: '#388E3C',
-  /** Screen background — off-white */
-  background: '#F8F8FA',
+  /** Screen background */
+  background: '#F8F8F8',
   /** Search bar, quick action circles, segment container */
   surface: '#F0F0F0',
   surfaceCard: '#FFFFFF',
@@ -52,9 +52,9 @@ export const colors = {
   signupAccent: '#5A52D5',
   /** User: category pill selected (green) */
   categorySelected: '#4CAF50',
-  /** User: gradient card (light green to light blue) */
-  cardGradientStart: '#E8F5E9',
-  cardGradientEnd: '#E3F2FD',
+  /** User: gradient card (turquoise to blue) */
+  cardGradientStart: '#6DE1FF',
+  cardGradientEnd: '#6A8BFF',
   /** User: discount badge */
   discountOrange: '#FF9800',
   /** Chat: incoming message bubble */
@@ -69,6 +69,10 @@ export const colors = {
   chatFileCard: '#E8F0FE',
   /** Prescription: discount amount (cyan/blue) */
   prescriptionDiscount: '#00A3E0',
+  /** Search bar icons (navy) */
+  searchIcon: '#1E2554',
+  /** \"Show all\" links */
+  showAll: '#4D89FD',
 } as const;
 
 export const spacing = {

@@ -1,162 +1,231 @@
-import React, { useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, Pressable, Image, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, spacing, borderRadius, cardShadow } from '../theme/constants';
 
-const HERO_HEIGHT = 220;
-const STATS_CARD_OVERLAP = 24;
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const HERO_HEIGHT = 260;
 
 const LAB_SERVICES = [
-  { id: '1', label: 'Blood Test', icon: 'water' as const },
-  { id: '2', label: 'Health Checkup', icon: 'heart' as const },
-  { id: '3', label: 'MRI Scan', icon: 'scan-outline' as const },
-  { id: '4', label: 'Thyroid', icon: 'body' as const },
-  { id: '5', label: 'Urine Test', icon: 'flask' as const },
-  { id: '6', label: 'ECG (Electrocardiogram)', icon: 'pulse' as const },
-  { id: '7', label: '2D Echo', icon: 'easel-outline' as const },
+  { id: '1', label: 'Blood Test', color: '#E8D4FF' },
+  { id: '2', label: 'Health Checkup', color: '#FFD4D4' },
+  { id: '3', label: 'MRI Scan', color: '#D4E8FF' },
+  { id: '4', label: 'Thyroid', color: '#FFD4E8' },
+  { id: '5', label: 'Urine Test', color: '#D4FFE8' },
+  { id: '6', label: 'ECG (Electrocardiogram)', color: '#D4E8FF' },
+  { id: '7', label: '2D Echo', color: '#E8FFD4' },
 ];
 
 const REVIEWS = [
-  { id: '1', name: 'Karthik Kumar', rating: 4.5, text: 'Dr. Robert Johnson is the top most Cardiologist specialist in Nanyang Hospital at London. She is available for private consultation.', verified: true },
-  { id: '2', name: 'Karthik Kumar', rating: 4.5, text: 'Dr. Robert Johnson is the top most Cardiologist specialist in Nanyang Hospital at London. She is available for private consultation.', verified: true },
+  {
+    id: '1',
+    name: 'Karthik Kumar',
+    rating: 4.5,
+    avatarUri: 'https://randomuser.me/api/portraits/men/32.jpg',
+    text: 'Dr. Robert Johnson is the top most Cardiologist specialist in Nanyang Hospital at London. She is available for private consultation.',
+    verified: true,
+  },
+  {
+    id: '2',
+    name: 'Karthik Kumar',
+    rating: 4.5,
+    avatarUri: 'https://randomuser.me/api/portraits/men/45.jpg',
+    text: 'Dr. Robert Johnson is the top most Cardiologist specialist in Nanyang Hospital at London. She is available for private consultation.',
+    verified: true,
+  },
 ];
 
 export type LabDetailsRouteParams = { labId?: string; labName?: string };
 
 type NavParams = { LabDetails: LabDetailsRouteParams };
 
+function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: 2 }}>
+      {[1, 2, 3, 4, 5].map((i) => (
+        <Ionicons
+          key={i}
+          name={i <= Math.floor(rating) ? 'star' : rating >= i - 0.5 ? 'star-half' : 'star-outline'}
+          size={size}
+          color="#F5A623"
+        />
+      ))}
+    </View>
+  );
+}
+
 export function LabDetailsScreen() {
   const navigation = useNavigation();
   const route = useRoute<RouteProp<NavParams, 'LabDetails'>>();
   const params = route.params ?? {};
-  const labName = params.labName ?? 'Diagnocare Lab & Xray';
+  const labName = params.labName ?? 'Diagnocare\nLab & Xray';
   const serviceSubtitle = 'Blood Test Services';
+  const [showAllServices, setShowAllServices] = useState(false);
 
   const onBack = useCallback(() => navigation.goBack(), [navigation]);
 
   const onBookService = useCallback(() => {
-    (navigation as { navigate: (name: string, p?: object) => void }).navigate('BookingForm', {});
+    (navigation as any).navigate('SelectServices');
   }, [navigation]);
 
+  const visibleServices = showAllServices ? LAB_SERVICES : LAB_SERVICES.slice(0, 7);
+
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
+    <View style={styles.screen}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
+        {/* Hero image with overlay */}
         <View style={styles.heroWrap}>
-          <View style={styles.heroImageWrap}>
-            <View style={styles.heroImagePlaceholder} />
-            <LinearGradient
-              colors={['transparent', 'rgba(0,0,0,0.7)']}
-              style={StyleSheet.absoluteFill}
-            />
-          </View>
-          <View style={styles.headerOverlay}>
+          <Image
+            source={{ uri: 'https://images.unsplash.com/photo-1631549916768-4a9e8722647a?w=800&h=600&fit=crop' }}
+            style={styles.heroImage}
+            resizeMode="cover"
+          />
+          <LinearGradient
+            colors={['rgba(0,0,0,0.15)', 'rgba(0,0,0,0.7)']}
+            style={StyleSheet.absoluteFill}
+          />
+
+          {/* Header overlay */}
+          <SafeAreaView style={styles.headerOverlay} edges={['top']}>
             <Pressable style={styles.headerBtn} onPress={onBack} hitSlop={12}>
               <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
             </Pressable>
             <Text style={styles.headerTitle}>Lab Details</Text>
             <View style={styles.headerRight}>
               <Pressable style={styles.headerBtn} hitSlop={8}>
-                <Ionicons name="heart-outline" size={24} color="#FFFFFF" />
+                <Ionicons name="heart-outline" size={22} color="#FFFFFF" />
               </Pressable>
               <Pressable style={styles.headerBtn} hitSlop={8}>
-                <Ionicons name="share-outline" size={24} color="#FFFFFF" />
+                <Ionicons name="share-outline" size={22} color="#FFFFFF" />
               </Pressable>
             </View>
-          </View>
+          </SafeAreaView>
+
+          {/* Hero text */}
           <View style={styles.heroTextWrap}>
             <Text style={styles.heroTitle}>{labName}</Text>
             <Text style={styles.heroSubtitle}>{serviceSubtitle}</Text>
           </View>
+        </View>
 
-          <View style={styles.statsCard}>
-            <View style={styles.statsRow}>
-              <View style={styles.statItem}>
-                <Text style={styles.statValue}>10y+</Text>
-                <Text style={styles.statLabel}>Experience</Text>
-              </View>
-              <View style={[styles.statItem, styles.statBorder]}>
-                <Text style={styles.statValue}>10</Text>
-                <Text style={styles.statLabel}>Labs</Text>
-              </View>
-              <View style={[styles.statItem, styles.statBorder]}>
-                <Text style={styles.statValue}>12k+</Text>
-                <Text style={styles.statLabel}>Reviews</Text>
-              </View>
-              <View style={[styles.statItem, styles.statBorder]}>
-                <Text style={styles.statValue}>4.9</Text>
-                <Text style={styles.statLabel}>Rating</Text>
-              </View>
+        {/* Stats card */}
+        <View style={styles.statsCard}>
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>10y+</Text>
+              <Text style={styles.statLabel}>Experience</Text>
+            </View>
+            <View style={styles.statDivider} />
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>10</Text>
+              <Text style={styles.statLabel}>Labs</Text>
+            </View>
+            <View style={styles.statDivider} />
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>12k+</Text>
+              <Text style={styles.statLabel}>Reviews</Text>
+            </View>
+            <View style={styles.statDivider} />
+            <View style={styles.statItem}>
+              <Text style={styles.statValue}>4.9</Text>
+              <Text style={styles.statLabel}>Rating</Text>
             </View>
           </View>
         </View>
 
+        {/* Content */}
         <View style={styles.content}>
           <Text style={styles.sectionTitle}>About the lab</Text>
           <Text style={styles.aboutText}>
-            Our lab offers a wide range of diagnostic services with state-of-the-art automatic analyzers and skilled staff. We provide a comprehensive test menu for accurate and timely results.
+            Our lab services offerings encompass a wide range of investigations from routine tests to highly specialized ones. We have top of the line fully automatic analyzers and a team of highly skilled and trained technical staff to undertake these investigations. Krsnaa offers a comprehensive test menu covering the key disciplines of conventional lab services.
           </Text>
 
           <Text style={styles.sectionTitle}>Services</Text>
           <View style={styles.servicesGrid}>
-            {LAB_SERVICES.map((s) => (
+            {visibleServices.map((s) => (
               <View key={s.id} style={styles.serviceChip}>
-                <Ionicons name={s.icon} size={20} color={colors.primary} />
-                <Text style={styles.serviceChipLabel} numberOfLines={1}>{s.label}</Text>
+                <View style={[styles.serviceDot, { backgroundColor: s.color }]} />
+                <Text style={styles.serviceChipLabel}>{s.label}</Text>
               </View>
             ))}
           </View>
-          <Pressable style={styles.viewAllBtn} hitSlop={8}>
+          <Pressable
+            style={styles.viewAllBtn}
+            onPress={() => setShowAllServices(!showAllServices)}
+            hitSlop={8}
+          >
             <Text style={styles.viewAllText}>View all</Text>
           </Pressable>
 
+          {/* Divider */}
+          <View style={styles.divider} />
+
           <Text style={styles.sectionTitle}>Location</Text>
-          <View style={styles.mapPlaceholder} />
+          <View style={styles.mapCard}>
+            <Image
+              source={{ uri: 'https://maps.googleapis.com/maps/api/staticmap?center=12.84,77.66&zoom=14&size=600x300&maptype=roadmap&key=placeholder' }}
+              style={styles.mapImage}
+              resizeMode="cover"
+            />
+            <View style={styles.mapPlaceholderOverlay}>
+              <Ionicons name="location" size={36} color={colors.error} />
+              <Text style={styles.mapPlaceholderText}>Map View</Text>
+            </View>
+          </View>
+
+          {/* Divider */}
+          <View style={styles.divider} />
 
           <Text style={styles.sectionTitle}>Ratings & Reviews</Text>
           <View style={styles.ratingSummary}>
-            <Text style={styles.ratingValue}>4.6</Text>
-            <View style={styles.starsRow}>
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Ionicons key={i} name="star" size={16} color={colors.accent} />
-              ))}
+            <Text style={styles.ratingBig}>4.6</Text>
+            <View style={styles.ratingSummaryRight}>
+              <Stars rating={4.6} size={22} />
+              <Text style={styles.ratingCount}>Based on 18.1K Ratings</Text>
             </View>
-            <Text style={styles.ratingCount}>Based on 18.1K Ratings</Text>
           </View>
-          {REVIEWS.map((r) => (
-            <View key={r.id} style={styles.reviewCard}>
+
+          {REVIEWS.map((review) => (
+            <View key={review.id} style={styles.reviewCard}>
               <View style={styles.reviewHeader}>
-                <View style={styles.reviewAvatar} />
+                <Image
+                  source={{ uri: review.avatarUri }}
+                  style={styles.reviewAvatar}
+                  resizeMode="cover"
+                />
                 <View style={styles.reviewMeta}>
                   <View style={styles.reviewNameRow}>
-                    <Text style={styles.reviewName}>{r.name}</Text>
-                    {r.verified && (
-                      <Ionicons name="checkmark-circle" size={16} color={colors.accent} />
+                    <Text style={styles.reviewName}>{review.name}</Text>
+                    {review.verified && (
+                      <Ionicons name="checkmark-circle" size={16} color="#00BD89" />
                     )}
                   </View>
-                  <View style={styles.reviewStars}>
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <Ionicons key={i} name="star" size={12} color={colors.yellow} />
-                    ))}
+                  <View style={styles.reviewStarsRow}>
+                    <Stars rating={review.rating} size={13} />
+                    <Text style={styles.reviewRatingText}>{review.rating}</Text>
                   </View>
                 </View>
               </View>
-              <Text style={styles.reviewText}>{r.text}</Text>
+              <Text style={styles.reviewText}>{review.text}</Text>
             </View>
           ))}
         </View>
+
+        <View style={{ height: 100 }} />
       </ScrollView>
 
+      {/* Book Service CTA */}
       <View style={styles.footer}>
-        <Pressable style={styles.bookBtn} onPress={onBookService}>
+        <Pressable style={styles.bookBtnWrapper} onPress={onBookService}>
           <LinearGradient
-            colors={[colors.signupBlue, colors.signupBlueDark]}
+            colors={['#7CB8FF', '#4D89FD']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={styles.bookBtnGradient}
@@ -165,26 +234,22 @@ export function LabDetailsScreen() {
           </LinearGradient>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 100 },
+  scrollContent: { paddingBottom: 40 },
+
   heroWrap: {
-    height: HERO_HEIGHT + STATS_CARD_OVERLAP,
-    marginBottom: STATS_CARD_OVERLAP,
-  },
-  heroImageWrap: {
-    ...StyleSheet.absoluteFillObject,
     height: HERO_HEIGHT,
+    position: 'relative',
   },
-  heroImagePlaceholder: {
+  heroImage: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.textSecondary,
   },
   headerOverlay: {
     position: 'absolute',
@@ -194,10 +259,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 50,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
   },
-  headerBtn: { padding: spacing.xs },
+  headerBtn: {
+    width: 36,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   headerTitle: {
     fontSize: 18,
     fontWeight: '700',
@@ -206,29 +276,35 @@ const styles = StyleSheet.create({
   headerRight: { flexDirection: 'row', gap: 4 },
   heroTextWrap: {
     position: 'absolute',
-    bottom: STATS_CARD_OVERLAP + 40,
-    left: spacing.md,
-    right: spacing.md,
+    bottom: 20,
+    left: spacing.lg,
+    right: spacing.lg,
   },
   heroTitle: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 26,
+    fontWeight: '800',
     color: '#FFFFFF',
+    lineHeight: 32,
+    letterSpacing: -0.3,
   },
   heroSubtitle: {
     fontSize: 14,
-    color: 'rgba(255,255,255,0.9)',
+    color: 'rgba(255,255,255,0.85)',
     marginTop: 4,
+    fontWeight: '500',
   },
+
   statsCard: {
-    position: 'absolute',
-    left: spacing.md,
-    right: spacing.md,
-    bottom: 0,
-    backgroundColor: 'rgba(255,255,255,0.95)',
+    marginHorizontal: spacing.lg,
+    marginTop: -28,
+    backgroundColor: '#FFFFFF',
     borderRadius: borderRadius.lg,
-    padding: spacing.md,
+    paddingVertical: 16,
+    paddingHorizontal: spacing.md,
     ...cardShadow,
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 6,
   },
   statsRow: {
     flexDirection: 'row',
@@ -239,36 +315,42 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
   },
-  statBorder: {
-    borderLeftWidth: 1,
-    borderLeftColor: colors.border,
+  statDivider: {
+    width: 1,
+    height: 32,
+    backgroundColor: '#E5E5E5',
   },
   statValue: {
     fontSize: 18,
-    fontWeight: '700',
-    color: colors.text,
+    fontWeight: '800',
+    color: '#1A1A2E',
+    letterSpacing: -0.3,
   },
   statLabel: {
     fontSize: 12,
-    color: colors.textSecondary,
+    color: '#8A8AA0',
     marginTop: 2,
   },
+
   content: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '700',
-    color: colors.text,
+    color: '#1A1A2E',
     marginBottom: spacing.sm,
     marginTop: spacing.md,
+    letterSpacing: -0.2,
   },
   aboutText: {
     fontSize: 14,
-    color: colors.text,
-    lineHeight: 22,
+    color: '#4B5563',
+    lineHeight: 24,
+    textAlign: 'justify',
   },
+
   servicesGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -277,107 +359,168 @@ const styles = StyleSheet.create({
   serviceChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: colors.surfaceCard,
-    borderRadius: borderRadius.md,
+    gap: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    backgroundColor: '#FFFFFF',
+    borderRadius: borderRadius.full,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: '#E8ECF0',
+  },
+  serviceDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
   },
   serviceChipLabel: {
-    fontSize: 12,
-    color: colors.text,
-    maxWidth: 120,
+    fontSize: 13,
+    fontWeight: '500',
+    color: '#1A1A2E',
   },
   viewAllBtn: {
     alignSelf: 'center',
-    marginTop: spacing.sm,
+    marginTop: 16,
+    borderWidth: 1.5,
+    borderColor: '#E0E5F0',
+    borderRadius: borderRadius.full,
+    paddingHorizontal: 24,
+    paddingVertical: 8,
   },
   viewAllText: {
     fontSize: 14,
     fontWeight: '600',
-    color: colors.primary,
+    color: '#1A1A2E',
   },
-  mapPlaceholder: {
-    height: 140,
-    backgroundColor: colors.surface,
-    borderRadius: borderRadius.md,
+
+  divider: {
+    height: 1,
+    backgroundColor: '#E8ECF0',
+    marginVertical: spacing.md,
   },
+
+  mapCard: {
+    height: 160,
+    borderRadius: borderRadius.lg,
+    overflow: 'hidden',
+    backgroundColor: '#E8EDF5',
+    position: 'relative',
+  },
+  mapImage: {
+    width: '100%',
+    height: '100%',
+  },
+  mapPlaceholderOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(232,237,245,0.9)',
+  },
+  mapPlaceholderText: {
+    fontSize: 14,
+    color: '#8A8AA0',
+    marginTop: 4,
+    fontWeight: '500',
+  },
+
   ratingSummary: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: 16,
     marginBottom: spacing.md,
   },
-  ratingValue: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: colors.text,
+  ratingBig: {
+    fontSize: 44,
+    fontWeight: '800',
+    color: '#1A1A2E',
+    letterSpacing: -1,
   },
-  starsRow: { flexDirection: 'row', gap: 2 },
+  ratingSummaryRight: {
+    gap: 4,
+  },
   ratingCount: {
     fontSize: 12,
-    color: colors.textSecondary,
-    marginLeft: spacing.sm,
+    color: '#8A8AA0',
+    marginTop: 4,
   },
+
   reviewCard: {
-    backgroundColor: colors.surfaceCard,
+    backgroundColor: '#FFFFFF',
     borderRadius: borderRadius.lg,
-    padding: spacing.md,
-    marginBottom: spacing.md,
+    padding: 14,
+    marginBottom: 12,
     ...cardShadow,
   },
   reviewHeader: {
     flexDirection: 'row',
-    marginBottom: spacing.sm,
+    alignItems: 'center',
+    marginBottom: 10,
+    gap: 10,
   },
   reviewAvatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: colors.surface,
-    marginRight: spacing.sm,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: '#E8EDF5',
   },
-  reviewMeta: { flex: 1, minWidth: 0 },
+  reviewMeta: {
+    flex: 1,
+    gap: 4,
+  },
   reviewNameRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
   },
   reviewName: {
     fontSize: 14,
     fontWeight: '700',
-    color: colors.text,
+    color: '#1A1A2E',
   },
-  reviewStars: { flexDirection: 'row', gap: 2, marginTop: 2 },
+  reviewStarsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  reviewRatingText: {
+    fontSize: 12,
+    color: '#8A8AA0',
+    marginLeft: 2,
+  },
   reviewText: {
     fontSize: 13,
-    color: colors.text,
+    color: '#4B5563',
     lineHeight: 20,
   },
+
   footer: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    padding: spacing.md,
+    paddingHorizontal: spacing.lg,
     paddingBottom: 34,
-    backgroundColor: colors.background,
+    paddingTop: 12,
+    backgroundColor: 'transparent',
   },
-  bookBtn: {
-    borderRadius: borderRadius.xl,
+  bookBtnWrapper: {
+    borderRadius: borderRadius.full,
     overflow: 'hidden',
-    ...cardShadow,
+    shadowColor: '#4D89FD',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 12,
+    elevation: 6,
   },
   bookBtnGradient: {
     paddingVertical: 16,
     alignItems: 'center',
     justifyContent: 'center',
+    borderRadius: borderRadius.full,
   },
   bookBtnText: {
     fontSize: 16,
     fontWeight: '700',
     color: '#FFFFFF',
+    letterSpacing: 0.3,
   },
 });

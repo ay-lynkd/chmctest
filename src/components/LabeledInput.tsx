@@ -13,6 +13,7 @@ export type LabeledInputProps = {
   onRightPress?: () => void;
   onPress?: () => void;
   editable?: boolean;
+  multiline?: boolean;
 };
 
 export function LabeledInput({
@@ -25,6 +26,7 @@ export function LabeledInput({
   onRightPress,
   onPress,
   editable = true,
+  multiline = false,
 }: LabeledInputProps) {
   const isPicker = rightIcon === 'chevron-down';
   const inputEditable = editable && !isPicker;
@@ -33,7 +35,7 @@ export function LabeledInput({
   const inputWrap = (
     <View style={styles.inputWrap}>
       <TextInput
-        style={styles.input}
+        style={[styles.input, multiline && styles.inputMultiline]}
         placeholder={placeholder}
         placeholderTextColor={colors.textMuted}
         value={value}
@@ -41,6 +43,7 @@ export function LabeledInput({
         secureTextEntry={secureTextEntry}
         editable={inputEditable}
         pointerEvents={isPicker ? 'none' : 'auto'}
+        multiline={multiline}
       />
       {iconName && (
         rightIcon === 'chevron-down' ? (
@@ -75,7 +78,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   label: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
     color: colors.text,
     marginBottom: spacing.sm,
@@ -83,20 +86,24 @@ const styles = StyleSheet.create({
   inputWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: borderRadius.md,
+    backgroundColor: colors.surfaceCard,
+    borderRadius: borderRadius.lg,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: '#E8EDF5',
     paddingHorizontal: spacing.md,
   },
   inputWrapPressable: {
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
   },
   input: {
     flex: 1,
     paddingVertical: 14,
-    fontSize: 15,
+    fontSize: 14,
     color: colors.text,
+  },
+  inputMultiline: {
+    paddingVertical: 10,
+    textAlignVertical: 'top',
   },
   rightIcon: {
     padding: spacing.xs,

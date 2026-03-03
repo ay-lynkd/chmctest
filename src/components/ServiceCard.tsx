@@ -29,7 +29,7 @@ export const ServiceCard = React.memo(function ServiceCard({
     <View style={styles.card}>
       <View style={styles.imageWrap}>
         {imageUri ? (
-          <Image source={{ uri: imageUri }} style={styles.image} />
+          <Image source={{ uri: imageUri }} style={styles.image} resizeMode="cover" />
         ) : (
           <View style={styles.imagePlaceholder} />
         )}
@@ -39,21 +39,25 @@ export const ServiceCard = React.memo(function ServiceCard({
           </View>
         )}
       </View>
-      <Text style={styles.title} numberOfLines={1}>{title}</Text>
+      <Text style={styles.title} numberOfLines={2}>{title}</Text>
       <Text style={styles.description} numberOfLines={2}>{description}</Text>
-      <View style={styles.priceRow}>
-        <Text style={styles.price}>{price}</Text>
-        {originalPrice && (
-          <Text style={styles.originalPrice}>{originalPrice}</Text>
-        )}
+      <View style={styles.bottomRow}>
+        <View style={styles.priceCol}>
+          <Text style={styles.price}>{price}</Text>
+          {originalPrice && (
+            <Text style={styles.originalPrice}>{originalPrice}</Text>
+          )}
+        </View>
+        <Pressable
+          style={[styles.actionBtn, added ? styles.actionBtnRemove : styles.actionBtnAdd]}
+          onPress={added ? onRemove : onAdd}
+          hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+        >
+          <Text style={[styles.actionBtnText, added && styles.actionBtnTextRemove]}>
+            {added ? 'Remove' : 'Add'}
+          </Text>
+        </Pressable>
       </View>
-      <Pressable
-        style={[styles.actionBtn, added ? styles.actionBtnRemove : styles.actionBtnAdd]}
-        onPress={added ? onRemove : onAdd}
-        hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
-      >
-        <Text style={styles.actionBtnText}>{added ? 'Remove' : 'Add'}</Text>
-      </Pressable>
     </View>
   );
 });
@@ -63,20 +67,21 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     maxWidth: '50%',
-    backgroundColor: colors.surfaceCard,
+    backgroundColor: '#FFFFFF',
     borderRadius: borderRadius.lg,
-    padding: spacing.sm,
+    padding: 10,
     marginBottom: spacing.md,
-    marginHorizontal: 2,
+    marginHorizontal: 4,
     ...cardShadow,
   },
   imageWrap: {
     width: '100%',
-    aspectRatio: 1.2,
+    aspectRatio: 1.3,
     borderRadius: borderRadius.md,
     overflow: 'hidden',
     marginBottom: spacing.sm,
     position: 'relative',
+    backgroundColor: '#F0F4F8',
   },
   image: {
     width: '100%',
@@ -85,16 +90,16 @@ const styles = StyleSheet.create({
   imagePlaceholder: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.surface,
+    backgroundColor: '#E8EDF5',
   },
   discountBadge: {
     position: 'absolute',
     top: 8,
     left: 8,
-    backgroundColor: colors.discountOrange,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: borderRadius.sm,
+    backgroundColor: '#F5A623',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
   },
   discountText: {
     fontSize: 11,
@@ -102,47 +107,56 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   title: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: '700',
-    color: colors.text,
-    marginBottom: 4,
+    color: '#1A1A2E',
+    marginBottom: 3,
   },
   description: {
     fontSize: 12,
-    color: colors.textSecondary,
-    marginBottom: 6,
+    color: '#8A8AA0',
+    lineHeight: 17,
+    marginBottom: 10,
   },
-  priceRow: {
+  bottomRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  priceCol: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginBottom: spacing.sm,
   },
   price: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
-    color: colors.text,
+    color: '#1A1A2E',
   },
   originalPrice: {
     fontSize: 12,
-    color: colors.textSecondary,
+    color: '#B0B0C0',
     textDecorationLine: 'line-through',
   },
   actionBtn: {
-    alignSelf: 'flex-end',
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: borderRadius.sm,
+    paddingVertical: 7,
+    paddingHorizontal: 18,
+    borderRadius: borderRadius.full,
   },
   actionBtnAdd: {
-    backgroundColor: colors.primary,
+    backgroundColor: '#4D89FD',
   },
   actionBtnRemove: {
-    backgroundColor: colors.chartFill,
+    backgroundColor: '#F0F4FF',
+    borderWidth: 1,
+    borderColor: '#4D89FD',
   },
   actionBtnText: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
     color: '#FFFFFF',
+  },
+  actionBtnTextRemove: {
+    color: '#4D89FD',
   },
 });

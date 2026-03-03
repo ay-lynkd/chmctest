@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
-import type { CalendarStackParamList } from '../navigation/CalendarStack';
 import { Ionicons } from '@expo/vector-icons';
 import { PatientInfoCard, DetailCard, HealthRecordItem } from '../components';
 import { colors, spacing, typography } from '../theme/constants';
@@ -18,21 +17,26 @@ export type AppointmentDetailsRouteParams = {
   type?: string;
   healthProblem?: string;
   doctorNotes?: string;
+  avatarUri?: string | null;
 };
 
 export function AppointmentDetailsScreen() {
   const navigation = useNavigation();
-  const route = useRoute<RouteProp<CalendarStackParamList, 'AppointmentDetails'>>();
-  const params: AppointmentDetailsRouteParams = route.params ?? {
-    patientName: 'Ranveer Singh',
-    patientId: '#PT10987',
-    age: '32',
-    gender: 'Male',
-    date: '30 Aug, 2025',
-    time: '10:30 AM',
-    type: 'Chat',
-    healthProblem: 'Getting Heavy Fever from last night',
-    doctorNotes: 'Follow-up on fever and cough symptoms..',
+  const route = useRoute<RouteProp<{ AppointmentDetails: AppointmentDetailsRouteParams }, 'AppointmentDetails'>>();
+  const routeParams = route.params ?? {};
+  const params: AppointmentDetailsRouteParams = {
+    patientName: routeParams?.patientName ?? 'Ranveer Singh',
+    patientId: routeParams?.patientId ?? '#PT10987',
+    age: routeParams?.age ?? '32',
+    gender: routeParams?.gender ?? 'Male',
+    date: routeParams?.date ?? '30 Aug, 2025',
+    time: routeParams?.time ?? '10:30 AM',
+    type: routeParams?.type ?? 'Chat',
+    avatarUri: routeParams?.avatarUri ?? null,
+    healthProblem:
+      routeParams?.healthProblem ?? 'Getting Heavy Fever from last night',
+    doctorNotes:
+      routeParams?.doctorNotes ?? 'Follow-up on fever and cough symptoms..',
   };
 
   const healthRecords = [
@@ -65,6 +69,7 @@ export function AppointmentDetailsScreen() {
           age={params.age}
           gender={params.gender}
           patientId={params.patientId}
+          avatarUri={params.avatarUri}
           onChatPress={() => {}}
           onCallPress={() => {}}
           onVideoPress={() => {}}

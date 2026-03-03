@@ -8,17 +8,70 @@ import { NavHeader, SearchBar, ServiceCard } from '../components';
 import { colors, spacing, borderRadius } from '../theme/constants';
 
 const INITIAL_SERVICES = [
-  { id: '1', title: 'Blood Test', description: 'Know as total blood test to your body', price: '₹300', originalPrice: '₹600', discount: 50, added: true },
-  { id: '2', title: 'Thyroid Test', description: 'Know as all thyroid to your body and problems', price: '₹300', originalPrice: '₹600', discount: 50, added: true },
-  { id: '3', title: 'Complete Body Test', description: 'Full body checkup and diagnostics', price: '₹300', originalPrice: '₹600', discount: 50, added: true },
-  { id: '4', title: 'Liver Test', description: 'Liver function and related tests', price: '₹300', originalPrice: '₹600', discount: 50, added: false },
-  { id: '5', title: 'Fasting Blood Test', description: 'Blood glucose and fasting panel', price: '₹300', originalPrice: '₹600', discount: 50, added: false },
-  { id: '6', title: 'Kidney Test', description: 'Kidney function and urine analysis', price: '₹300', originalPrice: '₹600', discount: 50, added: false },
+  {
+    id: '1',
+    title: 'Blood Test',
+    description: 'Know as total blood test to your body',
+    price: '₹300',
+    originalPrice: '₹600',
+    discount: 50,
+    added: true,
+    imageUri: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?w=400&h=300&fit=crop',
+  },
+  {
+    id: '2',
+    title: 'Thyroid Test',
+    description: 'Know as all thyroid to your body and problems',
+    price: '₹300',
+    originalPrice: '₹600',
+    discount: 50,
+    added: true,
+    imageUri: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=300&fit=crop',
+  },
+  {
+    id: '3',
+    title: 'Complete Body Test',
+    description: 'Know as total blood test to your body',
+    price: '₹300',
+    originalPrice: '₹600',
+    discount: 50,
+    added: true,
+    imageUri: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop',
+  },
+  {
+    id: '4',
+    title: 'Liver Test',
+    description: 'Know as all thyroid to your body and problems',
+    price: '₹300',
+    originalPrice: '₹600',
+    discount: 50,
+    added: false,
+    imageUri: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=400&h=300&fit=crop',
+  },
+  {
+    id: '5',
+    title: 'Fasting Blood Test',
+    description: 'Know as total blood test to your body',
+    price: '₹300',
+    originalPrice: '₹600',
+    discount: 50,
+    added: false,
+    imageUri: 'https://images.unsplash.com/photo-1631549916768-4a9e8722647a?w=400&h=300&fit=crop',
+  },
+  {
+    id: '6',
+    title: 'Kidney Test',
+    description: 'Know as all thyroid to your body and problems',
+    price: '₹300',
+    originalPrice: '₹600',
+    discount: 50,
+    added: false,
+    imageUri: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=300&fit=crop',
+  },
 ];
 
-const ITEM_HEIGHT = 280;
-const ROW_GAP = 0;
-const ROW_HEIGHT = ITEM_HEIGHT + ROW_GAP;
+const ITEM_HEIGHT = 300;
+const ROW_HEIGHT = ITEM_HEIGHT;
 
 export function SelectServicesScreen() {
   const navigation = useNavigation();
@@ -37,7 +90,7 @@ export function SelectServicesScreen() {
   }, []);
 
   const onSelectDateTime = useCallback(() => {
-    (navigation as { navigate: (name: string) => void }).navigate('BookingDateTime');
+    (navigation as any).navigate('BookingDateTime');
   }, [navigation]);
 
   const renderItem = useCallback(
@@ -48,23 +101,23 @@ export function SelectServicesScreen() {
         price={item.price}
         originalPrice={item.originalPrice}
         discountPercent={item.discount}
+        imageUri={item.imageUri}
         added={item.added}
         onAdd={() => toggleService(item.id)}
         onRemove={() => toggleService(item.id)}
       />
     ),
-    [toggleService]
+    [toggleService],
   );
 
   const filteredData = useMemo(
     () =>
       search.trim()
-        ? services.filter(
-            (s) =>
-              s.title.toLowerCase().includes(search.toLowerCase())
+        ? services.filter((s) =>
+            s.title.toLowerCase().includes(search.toLowerCase()),
           )
         : services,
-    [services, search]
+    [services, search],
   );
 
   return (
@@ -75,6 +128,7 @@ export function SelectServicesScreen() {
           value={search}
           onChangeText={setSearch}
           placeholder="Search Services"
+          style={{ marginVertical: 0 }}
         />
       </View>
       <FlatList
@@ -87,7 +141,7 @@ export function SelectServicesScreen() {
         windowSize={5}
         initialNumToRender={6}
         maxToRenderPerBatch={6}
-        removeClippedSubviews={true}
+        removeClippedSubviews
         getItemLayout={(_data, index) => ({
           length: ROW_HEIGHT,
           offset: Math.floor(index / 2) * ROW_HEIGHT,
@@ -98,10 +152,13 @@ export function SelectServicesScreen() {
 
       <View style={styles.bottomBar}>
         <LinearGradient
-          colors={[colors.signupBlue, colors.signupBlueDark]}
+          colors={['#6B8EFF', '#4A6AF7']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          style={[styles.bottomBarGradient, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}
+          style={[
+            styles.bottomBarGradient,
+            { paddingBottom: Math.max(insets.bottom, spacing.md) },
+          ]}
         >
           <Text style={styles.bottomBarText}>{addedCount} Services added</Text>
           <Pressable
@@ -120,11 +177,15 @@ export function SelectServicesScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  searchWrap: { paddingHorizontal: spacing.md, paddingBottom: spacing.sm },
-  listContent: { padding: spacing.md },
+  searchWrap: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
+  },
+  listContent: {
+    paddingHorizontal: spacing.md - 4,
+  },
   row: {
     justifyContent: 'space-between',
-    marginHorizontal: -2,
   },
   footerSpacer: { height: 100 },
   bottomBar: {

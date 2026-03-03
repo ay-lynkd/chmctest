@@ -98,7 +98,15 @@ export function ProfileScreen() {
           <ProfileMenuItem
             icon="log-out-outline"
             label="Logout"
-            onPress={() => navigation.goBack()}
+            onPress={() => {
+              // Frontend-only logout: reset the root navigator back to Splash
+              const tabsNav = navigation.getParent();
+              const rootNav = tabsNav?.getParent();
+              rootNav?.reset({
+                index: 0,
+                routes: [{ name: 'Splash' as never }],
+              });
+            }}
           />
         </View>
 

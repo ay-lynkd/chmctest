@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, spacing, borderRadius } from '../theme/constants';
 
@@ -12,8 +13,8 @@ export type CalendarFilterTabsProps = {
 };
 
 const TABS: { key: CalendarFilterValue; label: string }[] = [
-  { key: 'upcoming', label: 'Upcoming' },
-  { key: 'past', label: 'Past' },
+  { key: 'upcoming',  label: 'Upcoming'  },
+  { key: 'past',      label: 'Past'      },
   { key: 'cancelled', label: 'Cancelled' },
 ];
 
@@ -30,35 +31,35 @@ export function CalendarFilterTabs({
           return (
             <Pressable
               key={tab.key}
-              style={[
-                styles.tab,
-                isSelected && styles.tabSelected,
-              ]}
+              style={styles.tabWrap}
               onPress={() => onChange(tab.key)}
-              hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+              hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
             >
-              <Text
-                style={[
-                  styles.tabText,
-                  isSelected && styles.tabTextSelected,
-                ]}
-              >
-                {tab.label}
-              </Text>
+              {isSelected ? (
+                <LinearGradient
+                  colors={['#1A9460', '#0D6B40']}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 0, y: 1 }}
+                  style={styles.tab}
+                >
+                  <Text style={styles.tabTextSelected}>{tab.label}</Text>
+                </LinearGradient>
+              ) : (
+                <View style={styles.tabInactive}>
+                  <Text style={styles.tabText}>{tab.label}</Text>
+                </View>
+              )}
             </Pressable>
           );
         })}
       </View>
+
       <Pressable
         style={styles.filterButton}
         onPress={onFilterPress}
-        hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
       >
-        <Ionicons
-          name="filter-outline"
-          size={20}
-          color={colors.textSecondary}
-        />
+        <Ionicons name="filter-outline" size={20} color={colors.textSecondary} />
       </Pressable>
     </View>
   );
@@ -74,32 +75,42 @@ const styles = StyleSheet.create({
   tabs: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: colors.surface,
-    borderRadius: borderRadius.md,
-    padding: 4,
+    gap: 8,
+  },
+  tabWrap: {
+    flex: 1,
   },
   tab: {
-    flex: 1,
-    paddingVertical: 10,
+    paddingVertical: 11,
+    borderRadius: borderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: borderRadius.sm,
   },
-  tabSelected: {
-    backgroundColor: colors.filterActive,
+  tabInactive: {
+    paddingVertical: 11,
+    borderRadius: borderRadius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
   },
   tabText: {
     fontSize: 13,
-    color: colors.textSecondary,
+    color: '#1A1A3E',
     fontWeight: '500',
   },
   tabTextSelected: {
+    fontSize: 13,
     color: '#FFFFFF',
-    fontWeight: '600',
+    fontWeight: '700',
   },
   filterButton: {
-    width: 40,
-    height: 40,
+    width: 42,
+    height: 42,
     borderRadius: borderRadius.md,
     backgroundColor: colors.surfaceCard,
     borderWidth: 1,

@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, spacing, borderRadius, typography } from '../theme/constants';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { colors } from '../theme/constants';
 
 export type CategoryPillProps = {
   label: string;
@@ -10,56 +10,59 @@ export type CategoryPillProps = {
 };
 
 export function CategoryPill({ label, icon, selected, onPress }: CategoryPillProps) {
-  const content = (
-    <View style={[styles.pill, selected && styles.pillSelected]}>
-      <View style={styles.iconWrap}>{icon}</View>
-      <Text style={[styles.label, selected && styles.labelSelected]} numberOfLines={1}>
+  const Wrapper = onPress ? TouchableOpacity : View;
+  const wrapperProps = onPress
+    ? { activeOpacity: 0.75, onPress }
+    : {};
+
+  return (
+    <Wrapper style={styles.wrapper} {...wrapperProps}>
+      <View style={[styles.iconCircle, selected && styles.iconCircleSelected]}>
+        {icon}
+      </View>
+      <Text
+        style={[styles.label, selected && styles.labelSelected]}
+        numberOfLines={1}
+      >
         {label}
       </Text>
-    </View>
+    </Wrapper>
   );
-
-  if (onPress) {
-    return (
-      <Pressable
-        style={styles.wrapper}
-        onPress={onPress}
-        hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
-      >
-        {content}
-      </Pressable>
-    );
-  }
-  return <View style={styles.wrapper}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginRight: spacing.sm,
-  },
-  pill: {
-    flexDirection: 'row',
+    width: '25%',          // 4-column grid
     alignItems: 'center',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: borderRadius.full,
-    backgroundColor: colors.surfaceCard,
-    borderWidth: 1,
-    borderColor: colors.border,
+    marginBottom: 20,
+    paddingHorizontal: 4,
   },
-  pillSelected: {
-    backgroundColor: colors.categorySelected,
-    borderColor: colors.categorySelected,
+  iconCircle: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+    // card shadow to lift icons off background
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+    elevation: 2,
   },
-  iconWrap: {
-    marginRight: 6,
+  iconCircleSelected: {
+    backgroundColor: colors.categorySelected ?? '#D1FAE5',
   },
   label: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '500',
-    color: colors.text,
+    color: '#1A1A2E',
+    textAlign: 'center',
   },
   labelSelected: {
-    color: '#FFFFFF',
+    fontWeight: '700',
+    color: colors.primary,
   },
 });

@@ -1,13 +1,24 @@
 import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  ImageSourcePropType,
+} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
+import { spacing, borderRadius } from '../theme/constants';
 
 export type TodayAppointmentCardProps = {
   doctorName: string;
   specialty: string;
   dateTime: string;
+  /** Transparent PNG cutout of the doctor */
+  avatarSource?: ImageSourcePropType;
+  /** Fallback remote URI when no local PNG is available */
+  avatarUri?: string | null;
   onPress?: () => void;
 };
 
@@ -15,79 +26,109 @@ export function TodayAppointmentCard({
   doctorName,
   specialty,
   dateTime,
+  avatarSource,
+  avatarUri,
   onPress,
 }: TodayAppointmentCardProps) {
-  const content = (
-    <LinearGradient
-      colors={[colors.cardGradientStart, colors.cardGradientEnd]}
-      style={styles.gradient}
-    >
-      <View style={styles.content}>
+  const Wrapper = onPress ? TouchableOpacity : View;
+  const wrapperProps = onPress ? { activeOpacity: 0.9, onPress } : {};
+
+  const imageSource = avatarSource ?? (avatarUri ? { uri: avatarUri } : null);
+
+  return (
+    <Wrapper style={styles.wrapper} {...wrapperProps}>
+      <LinearGradient
+        // Teal-left → soft-yellow-green-right, matching the design
+        colors={['#A8EDDC', '#D4EFA8']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.gradient}
+      >
+        {/* ── Text block ─────────────────────────────────────── */}
         <View style={styles.textBlock}>
           <Text style={styles.doctorName}>{doctorName}</Text>
           <Text style={styles.specialty}>{specialty}</Text>
-          <View style={styles.dateRow}>
-            <Ionicons name="calendar-outline" size={14} color={colors.textSecondary} />
+
+          <View style={styles.datePill}>
+            <Ionicons name="calendar-outline" size={15} color="#1A5240" />
             <Text style={styles.dateTime}>{dateTime}</Text>
           </View>
         </View>
-        <View style={styles.avatarPlaceholder} />
-      </View>
-    </LinearGradient>
-  );
 
-  if (onPress) {
-    return (
-      <Pressable style={styles.wrapper} onPress={onPress} hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}>
-        {content}
-      </Pressable>
-    );
-  }
-  return <View style={styles.wrapper}>{content}</View>;
+        {/* ── Doctor image, flush to right & bottom ──────────── */}
+        {imageSource && (
+          <Image
+            source={imageSource}
+            style={styles.doctorImage}
+            resizeMode="cover"
+          />
+        )}
+      </LinearGradient>
+    </Wrapper>
+  );
 }
 
 const styles = StyleSheet.create({
   wrapper: {
-    width: 280,
-    marginRight: spacing.md,
-    borderRadius: borderRadius.lg,
+    borderRadius: 20,
     overflow: 'hidden',
-    ...cardShadow,
+    marginBottom: 20,
+    shadowColor: '#34D399',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.22,
+    shadowRadius: 12,
+    elevation: 5,
   },
   gradient: {
-    padding: spacing.md,
-    borderRadius: borderRadius.lg,
-  },
-  content: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'flex-end',       // image sits at the bottom
+    minHeight: 140,
+    borderRadius: 20,
+    overflow: 'hidden',
   },
-  textBlock: {},
+
+  // ── Text ──────────────────────────────────────────────────────────────────
+  textBlock: {
+    flex: 1,
+    paddingLeft: 20,
+    paddingTop: 20,
+    paddingBottom: 20,
+    paddingRight: 8,
+    gap: 4,
+  },
   doctorName: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: colors.text,
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#0D3B2E',
+    letterSpacing: -0.4,
     marginBottom: 2,
   },
   specialty: {
     fontSize: 14,
-    color: colors.textSecondary,
-    marginBottom: spacing.sm,
+    fontWeight: '500',
+    color: '#2D7A5E',
+    marginBottom: 10,
   },
-  dateRow: {
+  datePill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    alignSelf: 'flex-start',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.72)',
   },
   dateTime: {
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#0D3B2E',
   },
-  avatarPlaceholder: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: colors.surface,
+
+  // ── Image ─────────────────────────────────────────────────────────────────
+  doctorImage: {
+    width: 120,
+    height: 140,               // fills the full card height
+    // no borderRadius — flush to the card edge via parent overflow:hidden
   },
 });

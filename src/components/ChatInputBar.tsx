@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TextInput, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius } from '../theme/constants';
+import { colors, spacing } from '../theme/constants';
 
 export type ChatInputBarProps = {
   value: string;
@@ -22,6 +22,7 @@ export function ChatInputBar({
 }: ChatInputBarProps) {
   return (
     <View style={styles.container}>
+      {/* Attach button */}
       <Pressable
         style={styles.attachBtn}
         onPress={onAttach}
@@ -29,24 +30,30 @@ export function ChatInputBar({
       >
         <Ionicons name="attach" size={22} color="#FFFFFF" />
       </Pressable>
-      <TextInput
-        style={styles.input}
-        value={value}
-        onChangeText={onChangeText}
-        placeholder={placeholder}
-        placeholderTextColor={colors.textMuted}
-        multiline
-        maxLength={2000}
-      />
-      <Pressable style={styles.voiceBtn} onPress={onVoice} hitSlop={8}>
-        <Ionicons name="mic-outline" size={22} color={colors.textSecondary} />
-      </Pressable>
+
+      {/* Input + mic inside */}
+      <View style={styles.inputWrap}>
+        <TextInput
+          style={styles.input}
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          placeholderTextColor={colors.textMuted}
+          multiline
+          maxLength={2000}
+        />
+        <Pressable style={styles.micBtn} onPress={onVoice} hitSlop={8}>
+          <Ionicons name="mic-outline" size={22} color={colors.textSecondary} />
+        </Pressable>
+      </View>
+
+      {/* Send button */}
       <Pressable
         style={styles.sendBtn}
         onPress={onSend}
         hitSlop={{ top: 8, bottom: 8, left: 12, right: 12 }}
       >
-        <Ionicons name="send" size={20} color="#FFFFFF" />
+        <Ionicons name="send" size={18} color="#FFFFFF" />
       </Pressable>
     </View>
   );
@@ -60,38 +67,40 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.lg,
     backgroundColor: colors.surfaceCard,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+    gap: 8,
   },
   attachBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: spacing.sm,
+  },
+  inputWrap: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: 22,
+    paddingHorizontal: spacing.md,
+    minHeight: 44,
+    maxHeight: 100,
   },
   input: {
     flex: 1,
-    minHeight: 40,
-    maxHeight: 100,
-    backgroundColor: colors.surface,
-    borderRadius: 20,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 10,
     fontSize: 15,
     color: colors.text,
-    marginRight: spacing.sm,
+    paddingVertical: 10,
   },
-  voiceBtn: {
-    padding: spacing.sm,
-    marginRight: spacing.xs,
+  micBtn: {
+    paddingLeft: 8,
+    paddingVertical: 4,
   },
   sendBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',

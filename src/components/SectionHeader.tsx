@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: spacing.sm,
+    marginBottom: 12,
     paddingHorizontal: 0,
   },
   title: {
@@ -41,6 +41,6 @@ const styles = StyleSheet.create({
   showAll: {
     fontSize: 14,
     fontWeight: '500',
-    color: colors.primary,
+    color: colors.showAll,
   },
 });

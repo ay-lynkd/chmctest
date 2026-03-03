@@ -2,6 +2,8 @@ import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { CartStackParamList } from '../navigation/CartStack';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { colors, spacing, borderRadius, cardShadow } from '../theme/constants';
@@ -11,12 +13,12 @@ const TOTAL_AMOUNT = 71999;
 type PaymentMethod = 'gpay' | 'phonepe' | 'paytm';
 
 export function PaymentScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<CartStackParamList>>();
   const [selectedUPI, setSelectedUPI] = useState<PaymentMethod>('gpay');
 
   const onBack = useCallback(() => navigation.goBack(), [navigation]);
   const onPayNow = useCallback(() => {
-    navigation.goBack();
+    navigation.navigate('OrderConfirmation');
   }, [navigation]);
 
   return (

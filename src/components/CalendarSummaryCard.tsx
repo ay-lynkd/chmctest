@@ -16,7 +16,8 @@ export function CalendarSummaryCard({
   count,
   backgroundColor = colors.background,
   onPress,
-}: CalendarSummaryCardProps) {
+  style,
+}: CalendarSummaryCardProps & { style?: object }) {
   const content = (
     <>
       <View style={styles.iconRow}>{icon}</View>
@@ -25,7 +26,7 @@ export function CalendarSummaryCard({
     </>
   );
 
-  const containerStyle = [styles.card, { backgroundColor }];
+  const containerStyle = [styles.card, { backgroundColor }, style];
 
   if (onPress) {
     return (
@@ -38,33 +39,31 @@ export function CalendarSummaryCard({
       </Pressable>
     );
   }
-
   return <View style={containerStyle}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
   card: {
-    minWidth: 88,
-    paddingVertical: spacing.md,
+    flex: 1,
+    paddingVertical: spacing.sm,   // less padding
     paddingHorizontal: spacing.sm,
-    borderRadius: borderRadius.md,
+    borderRadius: borderRadius.lg,
     marginRight: spacing.sm,
+    alignItems: 'flex-start',
     ...cardShadow,
   },
-  pressed: {
-    opacity: 0.85,
-  },
   iconRow: {
-    marginBottom: 4,
+    marginBottom: 10,
   },
   label: {
-    fontSize: 12,
-    color: colors.text,
+    fontSize: 11,
+    color: colors.textSecondary,
     marginBottom: 2,
+    fontWeight: '500',
   },
   count: {
-    fontSize: 22,
-    fontWeight: '700',
+    fontSize: 20,
+    fontWeight: '800',
     color: colors.text,
   },
 });

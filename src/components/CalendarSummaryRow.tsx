@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { CalendarSummaryCard, CalendarSummaryCardProps } from './CalendarSummaryCard';
 import { spacing } from '../theme/constants';
 
@@ -9,24 +9,21 @@ export type CalendarSummaryRowProps = {
 
 export function CalendarSummaryRow({ cards }: CalendarSummaryRowProps) {
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.content}
-      style={styles.scroll}
-    >
+    <View style={styles.container}>
       {cards.map((card, index) => (
-        <CalendarSummaryCard key={index} {...card} />
+        <CalendarSummaryCard
+          key={index}
+          {...card}
+          style={index === cards.length - 1 ? { marginRight: 0 } : undefined}
+        />
       ))}
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: {
+  container: {
+    flexDirection: 'row',
     marginBottom: spacing.md,
-  },
-  content: {
-    paddingRight: spacing.md,
   },
 });

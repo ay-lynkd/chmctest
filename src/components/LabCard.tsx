@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
+import { colors, spacing, borderRadius, cardShadow } from '../theme/constants';
 
 export type LabCardProps = {
   name: string;
@@ -26,20 +26,20 @@ export function LabCard({
     <View style={styles.card}>
       <View style={styles.imageWrap}>
         {imageUri ? (
-          <Image source={{ uri: imageUri }} style={styles.image} />
+          <Image source={{ uri: imageUri }} style={styles.image} resizeMode="cover" />
         ) : (
-          <View style={styles.imagePlaceholder} />
+          <View style={styles.imagePlaceholder}>
+            <Ionicons name="flask-outline" size={32} color="#C0CDE0" />
+          </View>
         )}
       </View>
       <View style={styles.content}>
         <Text style={styles.name} numberOfLines={1}>{name}</Text>
         <Text style={styles.service} numberOfLines={1}>{service}</Text>
-        <View style={styles.ratingRow}>
+        <View style={styles.metaRow}>
           <Text style={styles.rating}>{rating}</Text>
-          <Ionicons name="star" size={14} color={colors.yellow} />
-        </View>
-        <View style={styles.hoursRow}>
-          <Ionicons name="time-outline" size={14} color={colors.textSecondary} />
+          <Ionicons name="star" size={14} color="#F5A623" />
+          <Ionicons name="time-outline" size={14} color={colors.textSecondary} style={styles.clockIcon} />
           <Text style={styles.hours}>{hours}</Text>
         </View>
         <View style={styles.locationRow}>
@@ -51,7 +51,11 @@ export function LabCard({
   );
 
   if (onPress) {
-    return <Pressable onPress={onPress}>{content}</Pressable>;
+    return (
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={name}>
+        {content}
+      </Pressable>
+    );
   }
   return content;
 }
@@ -66,8 +70,8 @@ const styles = StyleSheet.create({
     ...cardShadow,
   },
   imageWrap: {
-    width: 100,
-    height: 100,
+    width: 120,
+    height: 130,
   },
   image: {
     width: '100%',
@@ -76,44 +80,44 @@ const styles = StyleSheet.create({
   imagePlaceholder: {
     width: '100%',
     height: '100%',
-    backgroundColor: colors.surface,
+    backgroundColor: '#E8EDF5',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   content: {
     flex: 1,
     padding: spacing.md,
+    justifyContent: 'center',
     minWidth: 0,
   },
   name: {
     fontSize: 16,
     fontWeight: '700',
-    color: colors.text,
-    marginBottom: 2,
+    color: '#1A1A2E',
+    marginBottom: 3,
   },
   service: {
-    fontSize: 12,
-    color: colors.textSecondary,
-    marginBottom: 4,
+    fontSize: 13,
+    color: '#8A8AA0',
+    marginBottom: 8,
   },
-  ratingRow: {
+  metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    marginBottom: 2,
+    marginBottom: 6,
   },
   rating: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '600',
-    color: colors.text,
+    color: '#1A1A2E',
   },
-  hoursRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    marginBottom: 2,
+  clockIcon: {
+    marginLeft: 8,
   },
   hours: {
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 13,
+    color: '#8A8AA0',
   },
   locationRow: {
     flexDirection: 'row',
@@ -122,7 +126,7 @@ const styles = StyleSheet.create({
   },
   location: {
     flex: 1,
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 13,
+    color: '#8A8AA0',
   },
 });

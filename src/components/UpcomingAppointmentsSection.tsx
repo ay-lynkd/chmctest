@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
 import { colors, spacing, typography } from '../theme/constants';
 import { AppointmentCard, AppointmentCardProps } from './AppointmentCard';
 
@@ -24,15 +24,14 @@ export function UpcomingAppointmentsSection({
           <Text style={styles.showAll}>{showAllLabel}</Text>
         </TouchableOpacity>
       </View>
-      <ScrollView
+      <FlatList
         style={styles.list}
+        data={appointments}
+        keyExtractor={(apt) => `${apt.patientName}-${apt.dateTime}`}
+        renderItem={({ item }) => <AppointmentCard {...item} />}
         showsVerticalScrollIndicator={false}
         nestedScrollEnabled
-      >
-        {appointments.map((apt, index) => (
-          <AppointmentCard key={index} {...apt} />
-        ))}
-      </ScrollView>
+      />
     </View>
   );
 }
@@ -61,6 +60,5 @@ const styles = StyleSheet.create({
   },
   list: {
     flexGrow: 0,
-    maxHeight: 340,
   },
 });

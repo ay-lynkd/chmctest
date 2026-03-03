@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, borderRadius, typography, cardShadow } from '../theme/constants';
+import { colors, spacing, borderRadius, cardShadow } from '../theme/constants';
 
 export type SummaryCardProps = {
   title: string;
@@ -14,18 +14,8 @@ export type SummaryCardProps = {
   onPress?: () => void;
 };
 
-export function SummaryCard({
-  title,
-  value,
-  trend,
-  icon,
-  onPress,
-}: SummaryCardProps) {
+export function SummaryCard({ title, value, trend, icon, onPress }: SummaryCardProps) {
   const trendColor = trend?.direction === 'up' ? colors.success : colors.error;
-  const TrendIcon =
-    trend?.direction === 'up'
-      ? () => <Ionicons name="trending-up" size={12} color={trendColor} />
-      : () => <Ionicons name="trending-down" size={12} color={trendColor} />;
 
   const content = (
     <View style={styles.inner}>
@@ -36,9 +26,13 @@ export function SummaryCard({
       <Text style={styles.value}>{value}</Text>
       {trend && (
         <View style={styles.trendRow}>
-          <TrendIcon />
+          <Ionicons
+            name={trend.direction === 'up' ? 'trending-up' : 'trending-down'}
+            size={18}
+            color={trendColor}
+          />
           <Text style={[styles.trendText, { color: trendColor }]}>
-            {trend.label}
+            {' '}{trend.label}
           </Text>
         </View>
       )}
@@ -47,24 +41,19 @@ export function SummaryCard({
 
   if (onPress) {
     return (
-      <TouchableOpacity
-        style={styles.card}
-        onPress={onPress}
-        activeOpacity={0.8}
-      >
+      <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.8}>
         {content}
       </TouchableOpacity>
     );
   }
-
   return <View style={styles.card}>{content}</View>;
 }
 
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: colors.surfaceCard,
-    borderRadius: borderRadius.lg,
+    backgroundColor: '#FBF7FF', // #F7EEFF at ~50% over white
+    borderRadius: borderRadius.xl,
     padding: spacing.md,
     marginHorizontal: 4,
     minWidth: 0,
@@ -74,25 +63,26 @@ const styles = StyleSheet.create({
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 6,
+    marginBottom: 8,
+    gap: 8,
   },
   title: {
-    fontSize: 12,
-    color: colors.textSecondary,
-    marginLeft: 8,
-  },
-  value: {
-    fontSize: 22,
+    fontSize: 14,
     fontWeight: '700',
     color: colors.text,
-    marginBottom: 4,
+  },
+  value: {
+    fontSize: 26,
+    fontWeight: '800',
+    color: colors.text,
+    marginBottom: 6,
   },
   trendRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
   },
   trendText: {
-    fontSize: 11,
+    fontSize: 12,
+    fontWeight: '500',
   },
 });

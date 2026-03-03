@@ -23,6 +23,7 @@ export function AddNewAddressMapScreen() {
           value={search}
           onChangeText={setSearch}
           placeholder="Search by area"
+          style={{ marginVertical: 0 }}
         />
       </View>
       <View style={styles.mapPlaceholder}>

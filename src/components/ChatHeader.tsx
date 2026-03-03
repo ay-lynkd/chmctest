@@ -40,11 +40,11 @@ export function ChatHeader({
         </View>
       </View>
       <View style={styles.actions}>
-        <Pressable style={[styles.actionBtn, styles.callBtn]} onPress={onCall} hitSlop={8}>
-          <Ionicons name="call" size={20} color="#FFFFFF" />
+        <Pressable style={styles.actionBtn} onPress={onVideo} hitSlop={8}>
+          <Ionicons name="videocam-outline" size={22} color={colors.primary} />
         </Pressable>
-        <Pressable style={[styles.actionBtn, styles.videoBtn]} onPress={onVideo} hitSlop={8}>
-          <Ionicons name="videocam" size={20} color="#FFFFFF" />
+        <Pressable style={styles.actionBtn} onPress={onCall} hitSlop={8}>
+          <Ionicons name="call-outline" size={20} color={colors.primary} />
         </Pressable>
       </View>
     </View>
@@ -66,9 +66,9 @@ const styles = StyleSheet.create({
     marginRight: spacing.xs,
   },
   avatar: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     overflow: 'hidden',
     marginRight: spacing.sm,
   },
@@ -96,11 +96,11 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   onlineDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+    width: 7,
+    height: 7,
+    borderRadius: 4,
     backgroundColor: colors.success,
-    marginRight: 4,
+    marginRight: 5,
   },
   subtitle: {
     fontSize: 12,
@@ -114,13 +114,8 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
+    backgroundColor: '#EEF2FF',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  callBtn: {
-    backgroundColor: colors.chatCallGreen,
-  },
-  videoBtn: {
-    backgroundColor: colors.chatVideoOrange,
   },
 });

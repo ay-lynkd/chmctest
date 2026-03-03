@@ -1,52 +1,53 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { colors, spacing, borderRadius, typography } from '../theme/constants';
+import { colors, spacing } from '../theme/constants';
 
 export type QuickActionButtonProps = {
   icon: React.ReactNode;
   label: string;
   onPress?: () => void;
-  style?: object;
 };
 
-export function QuickActionButton({
-  icon,
-  label,
-  onPress,
-  style,
-}: QuickActionButtonProps) {
+// Background tints per position — passed via index if needed,
+// but defaults give a pleasant variety matching the design.
+const BG_TINTS = ['#EEF3FF', '#FFF0F0', '#F0FFF4', '#F0F8FF'];
+
+export function QuickActionButton({ icon, label, onPress }: QuickActionButtonProps) {
   return (
     <TouchableOpacity
-      style={[styles.container, style]}
+      style={styles.wrapper}
       onPress={onPress}
-      activeOpacity={0.7}
+      activeOpacity={0.75}
     >
-      <View style={styles.iconWrapper}>{icon}</View>
-      <Text style={styles.label} numberOfLines={1}>
-        {label}
-      </Text>
+      <View style={styles.iconCircle}>{icon}</View>
+      <Text style={styles.label}>{label}</Text>
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  wrapper: {
     alignItems: 'center',
-    marginRight: spacing.lg,
-    minWidth: 72,
+    marginRight: 20,           // spacing between buttons in horizontal scroll
+    gap: 8,
   },
-  iconWrapper: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: colors.surface,
+  iconCircle: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 6,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
   },
   label: {
-    fontSize: 12,
-    color: colors.text,
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#1A1A2E',
     textAlign: 'center',
   },
 });
